@@ -44,6 +44,7 @@ export type ScriptHost = {
     toBlob: (source: string | Blob) => Promise<Blob>;
     toDataUrl: (source: string | Blob) => Promise<string>;
     toPublicUrl: (source: string | Blob) => Promise<string>;
+    toNvwaUrl?: (source: string, kind: "image" | "video" | "audio") => Promise<string>;
     runTextAgent?: (protocol: string, settings?: Record<string, unknown>) => Promise<unknown>;
     /** 请求地址是否经过本地代理，用于提示代理无法连接。 */
     proxied?: (url: string) => boolean;
@@ -257,6 +258,7 @@ export async function runScript<T = unknown>(args: ScriptArgs, host: ScriptHost)
             toBlob: host.toBlob,
             toDataUrl: host.toDataUrl,
             toPublicUrl: host.toPublicUrl,
+            toNvwaUrl: host.toNvwaUrl,
             markdownImages: async (source: string) => {
                 const { lexer, walkTokens } = await import("marked");
                 const urls: string[] = [];
