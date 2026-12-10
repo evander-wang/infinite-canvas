@@ -2,6 +2,8 @@
 
 ## Unreleased
 
++ [修复] 纯 Web 本地代理预检显式允许 Authorization 请求头。
++ [新增] 新建画布可通过 URL 的 title 参数命名。
 + [新增] Seedance 2.5 支持独立选择视频编辑或延长，两种调用方式共用女娲上传与 Token168 URL 任务接口。
 + [新增] Token168 的 HappyWan 标准版与 Prime 可通过同一视频调用脚本提交任务、查询进度并下载成片。
 + [新增] 本地工作台支持通过女娲上传参考图片和视频，供 Token168 URL 视频脚本使用。

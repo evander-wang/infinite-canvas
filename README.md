@@ -157,13 +157,15 @@ npx -y @basketikun/infinite-canvas@latest serve --open
 ### 本地开发
 
 ```bash
-git clone git@github.com:basketikun/infinite-canvas.git
+git clone git@github.com:evander-wang/infinite-canvas.git
 cd infinite-canvas
 pnpm install --frozen-lockfile
 pnpm dev --open
 ```
 
 默认启动 CLI 本地工作台，支持源码热更新，无需先构建。桌面版使用 `pnpm dev:desktop`，与 CLI 共用工作区和插件；纯 Web 使用 `pnpm dev:web`。CLI 选项与数据目录见 [本地开发文档](apps/docs/content/docs/development/local-development.mdx)。
+
+纯 Web 遇到模型接口跨域时，在仓库根目录运行 `node apps/proxy/index.js`，随后在「配置 → 本地代理」启用 `http://127.0.0.1:23210`。浏览器按地址和端口隔离数据，后续请复用同一地址。
 
 ### 构建桌面版
 
@@ -177,7 +179,7 @@ pnpm build:desktop
 ### Docker 运行（纯 Web 版）
 
 ```bash
-git clone git@github.com:basketikun/infinite-canvas.git
+git clone git@github.com:evander-wang/infinite-canvas.git
 cd infinite-canvas
 docker compose up -d
 ```
