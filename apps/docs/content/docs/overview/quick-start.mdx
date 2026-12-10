@@ -28,7 +28,7 @@ npx -y @basketikun/infinite-canvas@latest serve --open
 从源码启动：
 
 ```bash
-git clone git@github.com:basketikun/infinite-canvas.git
+git clone git@github.com:evander-wang/infinite-canvas.git
 cd infinite-canvas
 pnpm install --frozen-lockfile
 pnpm dev --open
@@ -48,6 +48,12 @@ pnpm build:desktop
 - 源码开发：`pnpm dev:web`，访问 `http://localhost:3000`。
 - Vercel：导入仓库即可，根目录 `vercel.json` 会构建 `apps/web/`。
 - [Docker 部署](/docs/overview/docker)、[Render 部署](/docs/overview/render)。
+
+端口 3000 已占用时，运行 `pnpm dev:web --port 3002`。后续继续使用相同地址和端口，以便访问之前保存在浏览器里的画布。
+
+纯 Web 拉取模型列表遇到跨域错误时，在仓库根目录运行 `node apps/proxy/index.js`，在「配置 → 本地代理」启用 `http://127.0.0.1:23210`，测试连接后再拉取。渠道的 Base URL 填模型服务商地址。
+
+创建具名画布可访问 `/canvas?mode=new&title=分镜草稿`。打开最近画布时，`title` 只用于需要新建画布的情况。
 
 ## 首次使用建议
 

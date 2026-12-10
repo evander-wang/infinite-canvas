@@ -43,6 +43,18 @@ description: 从零写一个调用脚本，把任意模型服务接入无限画�
 
 保存后，所有使用该脚本的模型立即生效。改了脚本的用途后，用途不一致的模型需要重新选择调用方式。
 
+## 本地工作台女娲上传
+
+Seedance 2.0 的 Token168 URL 模式脚本位于 `scripts/seedance-token168-nvwa.js`。在原生 CLI 进程设置 `INFINITE_CANVAS_NVWA_BACKEND` 为本机可信的 `aigc-movie-backend` 仓库绝对路径。源码开发时可写入 `apps/cli/.env.nvwa`，格式为 `INFINITE_CANVAS_NVWA_BACKEND=/path/to/aigc-movie-backend`。Worker 需已有依赖和 `dist/src/resource/nvwaUpload.js` 构建产物，上传使用该仓 `config/reels.local.toml` 的 `[upload]` 配置。
+
+视频创建脚本可用 `await utils.toNvwaUrl(source, "image")` 或 `await utils.toNvwaUrl(source, "video")` 上传本次请求中的对应参考素材。函数返回 HTTPS 地址。Token168 渠道使用其服务根地址和视频 API Key。创建走 `POST /v1/videos/url`，后续使用同一任务 ID 查询 `GET /v1/videos/{id}`，完成后带鉴权下载 `GET /v1/videos/{id}/content`。
+
+Seedance 2.5 提供两个可导入的独立条目。在模型的「调用方式 → 自定义」选择「Seedance 2.5 · 视频编辑」或「Seedance 2.5 · 视频延长」，然后保存渠道。两种模式至少连接一段参考视频。图片、视频以及可选音频分别通过女娲转为 HTTPS 链接。编辑使用 `edit`、`ratio=adaptive`、`duration=-1`，按待编辑视频的时长和比例输出。延长使用 `extend`、`ratio=adaptive`，采用画布选择的输出时长，在提示词中注明向前或向后延长。模型端约束见[方舟创建视频生成任务](https://console.volcengine.com/ark/region:cn-beijing/docs/create-video-generation-task-api)。
+
+### 从源码打包
+
+在仓库根目录运行 `pnpm pack:call-scripts`。命令将 Seedance URL、Seedance 2.5 编辑与延长、HappyWan 三个 ZIP 写入 `dist/call-scripts/`，并用工作台导入器逐条校验。打开「设置 → 渠道 → 调用方式 → 导入脚本包」，选择所需 ZIP 并绑定模型。HappyWan 标准版和 Prime 共用「HappyWan · Token168 DashScope」；任务完成后按结果地址下载。
+
 ## 脚本结构
 
 源码只定义一个异步函数 `main`，由应用传入参数并调用：

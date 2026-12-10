@@ -32,12 +32,17 @@ export default function CanvasPage() {
     const mode = searchParams.get("mode");
     const agentMode = mode === "new" || mode === "recent" || mode === "choose";
     const agentQuery = agentMode ? `?${searchParams.toString()}` : "";
+    const requestedTitle = searchParams.get("title")?.trim();
+    const createRequestedProject = useCallback(
+        () => createProject(requestedTitle || `无限画布 ${useCanvasStore.getState().projects.length + 1}`),
+        [createProject, requestedTitle],
+    );
     const createAndEnter = useCallback(async () => {
         if (!scope || scope.signal.aborted) return;
         const query = agentQuery;
-        const id = await createProject(`无限画布 ${useCanvasStore.getState().projects.length + 1}`);
+        const id = await createRequestedProject();
         if (id && !scope.signal.aborted) navigate(`/canvas/${id}${query}`);
-    }, [agentQuery, createProject, navigate, scope]);
+    }, [agentQuery, createRequestedProject, navigate, scope]);
     const importCanvas = async (file?: File) => {
         if (!file || !scope || scope.signal.aborted) return;
         try {
@@ -57,12 +62,12 @@ export default function CanvasPage() {
         const query = agentQuery;
         void Promise.resolve().then(async () => {
             if (scope.signal.aborted) return;
-            const id = recent ?? await createProject(`无限画布 ${useCanvasStore.getState().projects.length + 1}`);
+            const id = recent ?? await createRequestedProject();
             if (scope.signal.aborted) return;
             if (id) navigate(`/canvas/${id}${query}`);
             else setFailedAutoScope(scope);
         });
-    }, [agentQuery, createProject, hydrated, mode, navigate, projects, scope]);
+    }, [agentQuery, createRequestedProject, hydrated, mode, navigate, projects, scope]);
 
     if (hydrated && (mode === "new" || mode === "recent") && (!scope || failedAutoScope !== scope)) return <main className="flex h-full items-center justify-center bg-background text-sm text-stone-500">正在打开画布...</main>;
 

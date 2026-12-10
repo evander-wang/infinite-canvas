@@ -8,6 +8,7 @@ import { ModelExecutionError, type LocalModelRequest, type ModelAsset, type Mode
 import type { WorkspaceConfig } from "@infinite-canvas/shared/workspace-config";
 import type { ModelCallUpstream } from "@infinite-canvas/shared/model-calls";
 import type { FsStorage } from "../storage/fs-storage.js";
+import { uploadNvwaReference } from "./nvwa.js";
 import { findChannelGroup } from "./channels.js";
 
 export type RemoteVideo = { upstreamId: string; channelFingerprint: string; call: LocalModelRequest["call"] };
@@ -51,6 +52,11 @@ export async function executeModel(storage: FsStorage, request: LocalModelReques
     };
     const host: ScriptHost = {
         mapUrl: (url) => url, toBlob, toDataUrl,
+        toNvwaUrl: async (source, kind) => {
+            const refs = { image: request.images, video: request.videos, audio: request.audios }[kind];
+            if (request.action !== "video" || !refs?.some(ref => sourceUrl(ref) === source)) throw new ModelExecutionError("MODEL_REFERENCE_MISSING");
+            return uploadNvwaReference(await toBlob(source), kind, signal);
+        },
         toPublicUrl: async (source) => {
             if (!workspace?.value) throw new ModelExecutionError("SCRIPT_STORAGE_REQUIRED");
             return uploadPublicMedia(source, workspace.value.objectStorage, toBlob, (url) => url, signal);

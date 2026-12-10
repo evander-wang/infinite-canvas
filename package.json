@@ -7,6 +7,7 @@
     "dev": "pnpm --filter @basketikun/infinite-canvas dev",
     "dev:docs": "pnpm --dir apps/docs dev",
     "build:node-plugins": "pnpm --filter './plugins/{multi-format-renderer,panorama}' run build",
+    "pack:call-scripts": "node --import tsx scripts/pack-call-scripts.mjs",
     "build:cli": "pnpm --filter @basketikun/infinite-canvas build",
     "test": "pnpm -r --if-present test",
     "lint:plugins": "eslint \"plugins/*/src/**/*.{ts,tsx}\"",
