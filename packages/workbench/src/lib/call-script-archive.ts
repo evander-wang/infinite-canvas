@@ -1,7 +1,7 @@
-import { network } from "@workbench/services/network/runtime";
+import { network } from "../services/network/runtime";
 import { strFromU8 } from "fflate";
 
-import { createZip, readZip } from "@workbench/lib/zip";
+import { createZip, readZip } from "./zip";
 import { modelCapabilities, type CallScript, type ModelCapability } from "@infinite-canvas/shared/models";
 
 type ScriptEntry = {
