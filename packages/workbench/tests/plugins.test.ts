@@ -39,7 +39,8 @@ const { resolvePluginMenu } = await import("../src/lib/plugins/menus");
 const adapter = createBrowserPlugins();
 initializePlugins(adapter);
 const pkg: PluginPackage = { name: "canvas-plugin-test", version: "1.0.0", infiniteCanvas: { id: "test", name: "测试", client: "dist/client.js" } };
-Object.assign(globalThis, { pluginTestPoints: points });
+// 浏览器由 Vite 注入宿主版本，Node 测试使用与插件兼容性样例匹配的版本。
+Object.assign(globalThis, { pluginTestPoints: points, __APP_VERSION__: "1.0.0" });
 
 function canvasFixture(id: string, nodes: CanvasNodeData[] = [], selected: string[] = []) {
     const project = { schemaVersion: 1 as const, id, title: "测试画布", nodes, connections: [], viewport: { x: 0, y: 0, k: 1 }, backgroundMode: "lines" as const, showImageInfo: false, chatSessions: [], activeChatId: null, createdAt: "2026-01-01", updatedAt: "2026-01-01" };
